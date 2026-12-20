@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis 15 Años - Sofía</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tone.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hueso: '#F7FBFF',
+                        champagne: '#E6F2FA',
+                        dorado: '#2B82B5',
+                        'dorado-oscuro': '#1D608A',
+                        rosa: '#CBE7F6',
+                        'rosa-suave': '#EDF7FD',
+                        texto: '#1B3547',
+                        'texto-suave': '#4E6E85'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Montserrat"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #DCECF7;
+            color: #1B3547;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .mobile-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: #F7FBFF;
+            min-height: 100vh;
+            box-shadow: 0 20px 50px rgba(27, 53, 71, 0.16);
+            position: relative;
+        }
+
+        /* 1. Fondo Portada (Cortinas y flores celestes) - más visible */
+        .bg-fondo-portada {
+            background-image:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(237, 247, 253, 0.22) 60%, rgba(247, 251, 255, 0.34) 100%),
+                url('fondo-portada.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 2. Fondo Brillos / Destellos - más visible */
+        .bg-fondo-brillos {
+            background-image:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(237, 247, 253, 0.30) 100%),
+                url('fondo-brillos.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* 3. Fondo Mármol + Tiara - más visible */
+        .bg-fondo-marmol {
+            background-image:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(247, 251, 255, 0.34) 100%),
+                url('fondo-marmol.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Tarjetas semitransparentes para que se vea más el fondo */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.62);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.15); opacity: 0.2; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .music-playing::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 2px solid #2B82B5;
+            animation: pulse-ring 2s infinite;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #2B82B5 0%, #5AB2E0 55%, #1D608A 100%);
+            box-shadow: 0 8px 20px rgba(43, 130, 181, 0.28);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(43, 130, 181, 0.38);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+        .accordion-content.open {
+            max-height: 350px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ======================================================= -->
+    <!-- PANTALLA INICIAL VERTICAL (FORMATO CELULAR)             -->
+    <!-- ======================================================= -->
+    <div id="envelope-splash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0F2331] overflow-hidden transition-opacity duration-700">
+        <video class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
+               playsinline webkit-playsinline preload="metadata" muted aria-hidden="true">
+            <source src="videode15.mp4" type="video/mp4">
+        </video>
+
+        <div class="relative w-full h-full sm:w-[min(480px,100vw)] sm:h-[min(100vh,860px)] sm:rounded-[32px] sm:shadow-2xl overflow-hidden bg-[#0A1822] flex flex-col items-center justify-center border border-white/25">
+            <video id="introVideo"
+                   class="w-full h-full object-cover"
+                   playsinline
+                   webkit-playsinline
+                   preload="metadata"
+                   muted>
+                <source src="videode15.mp4" type="video/mp4">
+            </video>
+
+            <div id="videoOverlay" class="absolute inset-0 bg-[#0D2536]/35 transition-opacity duration-500"></div>
+
+            <div id="videoControls" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center transition-opacity duration-500">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-[#E6F5FD]">
+                    Una invitación muy especial
+                </p>
+                <button id="playIntroBtn" type="button"
+                    class="px-8 py-3.5 rounded-full bg-white text-[#1B3547] text-xs uppercase tracking-[0.25em] font-semibold shadow-2xl active:scale-95 transition-transform cursor-pointer">
+                    Abrir sobre
+                </button>
+            </div>
+
+            <button id="skipIntroBtn" type="button"
+                class="hidden absolute top-5 right-5 z-20 px-4 py-2 rounded-full bg-[#1B3547]/75 text-white text-[11px] uppercase tracking-widest backdrop-blur-sm cursor-pointer">
+                Entrar →
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenedor principal mobile-first -->
+    <main class="mobile-wrapper">
+
+        <!-- Botón flotante de música -->
+        <button id="musicBtn" aria-label="Reproducir o pausar música"
+            class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm border border-dorado/40 shadow-lg flex items-center justify-center text-dorado transition-transform active:scale-95"
+            style="right: max(1.25rem, calc(50% - 240px + 1.25rem));">
+            <svg id="musicIconOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+            <svg id="musicIconOn" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+        </button>
+
+        <!-- Toast -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-texto text-white px-5 py-2.5 rounded-full text-xs tracking-wider shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rosa" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="toastText">¡Alias copiado!</span>
+        </div>
+
+        <!-- 1. PORTADA -> fondo-portada -->
+        <section class="bg-fondo-portada min-h-screen flex flex-col items-center justify-between px-6 py-12 text-center relative overflow-hidden">
+            <div class="absolute inset-4 border border-dorado/30 rounded-3xl pointer-events-none"></div>
+            <div class="absolute inset-6 border border-white/60 rounded-2xl pointer-events-none"></div>
+
+            <div class="mt-6 z-10 glass-card px-5 py-2 rounded-full border border-dorado/20">
+                <span class="text-xs uppercase tracking-[0.35em] text-dorado font-semibold">Estás invitado a</span>
+            </div>
+
+            <div class="z-10 my-auto py-8 px-6 rounded-3xl glass-card border border-white/70 shadow-sm">
+                <p class="font-serif italic text-xl text-texto-suave mb-1">Mis 15 Años</p>
+                <h1 class="font-script text-7xl sm:text-8xl text-dorado drop-shadow-sm leading-tight mb-3">
+                    Sofía
+                </h1>
+
+                <div class="flex items-center justify-center gap-3 my-3">
+                    <div class="w-10 h-[1px] bg-dorado/50"></div>
+                    <svg class="w-5 h-5 text-dorado" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                    </svg>
+                    <div class="w-10 h-[1px] bg-dorado/50"></div>
+                </div>
+
+                <p class="font-serif text-2xl tracking-[0.15em] text-texto font-semibold uppercase">
+                    15 de Marzo, 2027
+                </p>
+                <p class="text-xs text-texto-suave mt-2 tracking-widest uppercase">
+                    Una noche mágica para recordar
+                </p>
+            </div>
+
+            <div class="mb-4 z-10">
+                <a href="#countdown" class="inline-flex flex-col items-center gap-2 text-dorado hover:text-dorado-oscuro transition-colors">
+                    <span class="text-[11px] uppercase tracking-[0.25em] font-semibold bg-white/85 px-3 py-1 rounded-full">Desliza para abrir</span>
+                    <div class="w-9 h-9 rounded-full border border-dorado/50 flex items-center justify-center animate-bounce bg-white/90">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Frase emotiva -> fondo-brillos -->
+        <section class="bg-fondo-brillos px-8 py-14 text-center reveal">
+            <div class="glass-card rounded-3xl p-6 border border-white/70">
+                <p class="font-serif italic text-xl leading-relaxed text-texto">
+                    "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que más quiero los hace inolvidables."
+                </p>
+                <div class="w-8 h-[1px] bg-dorado mx-auto mt-5"></div>
+            </div>
+        </section>
+
+        <!-- 2. CUENTA REGRESIVA -> fondo-marmol -->
+        <section id="countdown" class="bg-fondo-marmol px-6 py-14 text-center reveal">
+            <div class="glass-card rounded-3xl p-6 border border-white/70">
+                <span class="text-xs uppercase tracking-[0.3em] text-dorado font-semibold">Faltan</span>
+                <h2 class="font-serif text-3xl text-texto mt-1 mb-7 font-semibold">Para el gran día</h2>
+
+                <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                        <span id="days" class="block font-serif text-3xl font-bold text-dorado">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Días</span>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                        <span id="hours" class="block font-serif text-3xl font-bold text-dorado">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Hs</span>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                        <span id="minutes" class="block font-serif text-3xl font-bold text-dorado">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Min</span>
+                    </div>
+                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                        <span id="seconds" class="block font-serif text-3xl font-bold text-dorado">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Seg</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CUÁNDO Y DÓNDE -> fondo-portada -->
+        <section id="ubicacion" class="bg-fondo-portada px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/20 relative overflow-hidden">
+                <div class="w-14 h-14 mx-auto rounded-full bg-rosa-suave flex items-center justify-center text-dorado mb-5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                </div>
+
+                <h2 class="font-serif text-3xl text-texto font-semibold mb-2">¿Cuándo y dónde?</h2>
+                <div class="w-10 h-[1px] bg-dorado/50 mx-auto mb-6"></div>
+
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.25em] text-dorado font-semibold mb-1">Día y Horario</p>
+                        <p class="font-serif text-xl text-texto font-semibold">Sábado 15 de Marzo de 2027</p>
+                        <p class="text-sm text-texto-suave">21:30 hs (Recepción)</p>
+                    </div>
+                    <div class="w-full h-[1px] bg-champagne"></div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.25em] text-dorado font-semibold mb-1">Salón</p>
+                        <p class="font-serif text-xl text-texto font-semibold">Salón Dorado Eventos</p>
+                        <p class="text-sm text-texto-suave">Av. Belgrano 1234, Salta Capital</p>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Salta,Argentina" target="_blank" rel="noopener noreferrer"
+                   class="btn-gold inline-flex items-center justify-center gap-2 text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 rounded-full w-full">
+                    Cómo llegar
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. DRESS CODE -> fondo-brillos -->
+        <section class="bg-fondo-brillos px-6 py-14 text-center reveal">
+            <div class="glass-card rounded-3xl p-7 border border-white/70">
+                <h2 class="font-serif text-3xl text-texto font-semibold mb-2">Dress Code</h2>
+                <p class="font-serif italic text-2xl text-dorado mb-3">Elegante Sport</p>
+                <p class="text-sm text-texto-suave max-w-xs mx-auto leading-relaxed">
+                    ¡Venite cómodo/a y con ganas de brillar! Te pedimos por favor evitar el color blanco/celeste claro.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. REGALOS -> fondo-marmol -->
+        <section class="bg-fondo-marmol px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-7 border border-white/70">
+                <h2 class="font-serif text-3xl text-texto font-semibold mb-3">Regalos</h2>
+                <p class="text-sm text-texto-suave max-w-xs mx-auto leading-relaxed mb-6">
+                    Tu presencia es mi mejor regalo, pero si deseás hacerme un presente podés ayudarme con mi viaje de 15.
+                </p>
+
+                <button id="toggleGiftBtn"
+                    class="inline-flex items-center gap-2 border border-dorado text-dorado bg-white/90 hover:bg-champagne/60 transition-colors text-xs uppercase tracking-[0.2em] font-medium px-7 py-3.5 rounded-full shadow-sm">
+                    Ver datos bancarios
+                </button>
+
+                <div id="giftDetails" class="accordion-content mt-5">
+                    <div class="bg-white/90 rounded-2xl p-6 border border-dorado/20 shadow-sm text-center space-y-3">
+                        <p class="text-xs uppercase tracking-widest text-texto-suave">Mercado Pago / Banco</p>
+                        <p class="text-sm text-texto font-medium">Titular: <span class="font-semibold">Sofía López</span></p>
+                        <div class="bg-hueso rounded-xl py-3 px-4 border border-champagne flex items-center justify-between gap-2">
+                            <span id="aliasValue" class="font-mono text-sm font-semibold text-texto tracking-wide truncate">sofia.15.fiesta</span>
+                            <button id="copyAliasBtn" type="button"
+                                class="shrink-0 bg-dorado text-white text-[11px] uppercase tracking-wider font-medium px-3.5 py-2 rounded-lg active:scale-95 transition-transform">
+                                Copiar
+                            </button>
+                        </div>
+                        <p class="text-xs text-texto-suave pt-1">CVU: <span class="font-mono">0000003100012345678901</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. RSVP -> fondo-portada -->
+        <section id="rsvp" class="bg-fondo-portada px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/20">
+                <span class="text-xs uppercase tracking-[0.3em] text-dorado font-medium">RSVP</span>
+                <h2 class="font-serif text-3xl text-texto font-semibold mt-1 mb-3">Confirmar Asistencia</h2>
+                <p class="text-sm text-texto-suave mb-7 leading-relaxed">
+                    Por favor confirmá tu presencia antes del <strong>1 de Marzo</strong>.
+                </p>
+                <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="btn-gold inline-flex items-center justify-center gap-2.5 text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 rounded-full w-full">
+                    Confirmar por WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -> fondo-brillos -->
+        <footer class="bg-fondo-brillos py-10 px-6 text-center">
+            <div class="glass-card inline-block px-8 py-5 rounded-3xl border border-white/70">
+                <p class="font-script text-4xl text-dorado mb-1">¡Te espero!</p>
+                <p class="text-[11px] uppercase tracking-[0.25em] text-texto-suave">Sofía · Mis 15 Años</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        const CONFIG = {
+            fechaFiesta: '2027-03-15T21:30:00',
+            numeroWhatsApp: '5493876380929',
+            mensajeWhatsApp: '¡Hola! Quiero confirmar mi asistencia a los 15 años de Sofía.'
+        };
+
+        document.getElementById('whatsappBtn').href =
+            `https://wa.me/${CONFIG.numeroWhatsApp}?text=${encodeURIComponent(CONFIG.mensajeWhatsApp)}`;
+
+        function actualizarCuentaRegresiva() {
+            const diferencia = new Date(CONFIG.fechaFiesta).getTime() - Date.now();
+            if (diferencia <= 0) return;
+            document.getElementById('days').textContent = String(Math.floor(diferencia / 86400000)).padStart(2, '0');
+            document.getElementById('hours').textContent = String(Math.floor((diferencia % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(Math.floor((diferencia % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(Math.floor((diferencia % 60000) / 1000)).padStart(2, '0');
+        }
+        actualizarCuentaRegresiva();
+        setInterval(actualizarCuentaRegresiva, 1000);
+
+        const toggleGiftBtn = document.getElementById('toggleGiftBtn');
+        const giftDetails = document.getElementById('giftDetails');
+        toggleGiftBtn.addEventListener('click', () => giftDetails.classList.toggle('open'));
+
+        const copyAliasBtn = document.getElementById('copyAliasBtn');
+        const aliasValue = document.getElementById('aliasValue').textContent;
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function mostrarToast(texto) {
+            document.getElementById('toastText').textContent = texto;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        copyAliasBtn.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(aliasValue); }
+            catch {
+                const t = document.createElement('input');
+                t.value = aliasValue;
+                document.body.appendChild(t);
+                t.select();
+                document.execCommand('copy');
+                document.body.removeChild(t);
+            }
+            copyAliasBtn.textContent = '¡Copiado!';
+            mostrarToast('¡Alias copiado al portapapeles!');
+            setTimeout(() => { copyAliasBtn.textContent = 'Copiar'; }, 2000);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(s => observer.observe(s));
+
+        // Música suave (Tone.js)
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIconOff = document.getElementById('musicIconOff');
+        const musicIconOn = document.getElementById('musicIconOn');
+        let isPlaying = false, loopEvent = null, synth = null;
+
+        async function iniciarMusica() {
+            if (isPlaying) return;
+            await Tone.start();
+            if (!synth) {
+                synth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.15, decay: 0.4, sustain: 0.2, release: 1.5 }
+                }).toDestination();
+                synth.volume.value = -14;
+            }
+            const melody = ['C4', 'E4', 'G4', 'B4', 'A4', 'C5', 'E5', 'G4'];
+            let idx = 0;
+            if (!loopEvent) {
+                loopEvent = new Tone.Loop((time) => {
+                    synth.triggerAttackRelease(melody[idx % melody.length], '2n', time);
+                    idx++;
+                }, '2n').start(0);
+            }
+            Tone.Transport.start();
+            isPlaying = true;
+            musicBtn.classList.add('music-playing');
+            musicIconOff.classList.add('hidden');
+            musicIconOn.classList.remove('hidden');
+        }
+
+        function pausarMusica() {
+            Tone.Transport.pause();
+            isPlaying = false;
+            musicBtn.classList.remove('music-playing');
+            musicIconOff.classList.remove('hidden');
+            musicIconOn.classList.add('hidden');
+        }
+
+        musicBtn.addEventListener('click', async () => {
+            try { if (!isPlaying) await iniciarMusica(); else pausarMusica(); } catch {}
+        });
+
+        // Intro con video vertical + música
+        const introSplash = document.getElementById('envelope-splash');
+        const introVideo = document.getElementById('introVideo');
+        const bgVideo = document.querySelector('#envelope-splash video:not(#introVideo)');
+        const playIntroBtn = document.getElementById('playIntroBtn');
+        const skipIntroBtn = document.getElementById('skipIntroBtn');
+        const videoControls = document.getElementById('videoControls');
+        const videoOverlay = document.getElementById('videoOverlay');
+        let cerrandoIntro = false;
+
+        function irAInvitacion() {
+            if (cerrandoIntro) return;
+            cerrandoIntro = true;
+            introSplash.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => introSplash.remove(), 750);
+        }
+
+        introVideo?.addEventListener('error', () => {
+            irAInvitacion();
+        });
+
+        playIntroBtn?.addEventListener('click', async () => {
+            videoControls.classList.add('opacity-0', 'pointer-events-none');
+            videoOverlay.classList.add('opacity-0');
+            skipIntroBtn.classList.remove('hidden');
+
+            try { await iniciarMusica(); } catch {}
+
+            try {
+                introVideo.currentTime = 0;
+                introVideo.muted = true;
+                if (bgVideo) {
+                    bgVideo.currentTime = 0;
+                    bgVideo.muted = true;
+                    bgVideo.play().catch(() => {});
+                }
+                await introVideo.play();
+            } catch {
+                irAInvitacion();
+            }
+        });
+
+        introVideo?.addEventListener('ended', irAInvitacion);
+        skipIntroBtn?.addEventListener('click', irAInvitacion);
+    </script>
+</body>
+</html>
