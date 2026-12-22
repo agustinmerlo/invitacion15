@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tone.js -->
+    <!-- Tone.js (respaldo si no carga musica.mp3) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <script>
@@ -21,14 +21,14 @@
             theme: {
                 extend: {
                     colors: {
-                        hueso: '#F7FBFF',
-                        champagne: '#E6F2FA',
-                        dorado: '#2B82B5',
-                        'dorado-oscuro': '#1D608A',
-                        rosa: '#CBE7F6',
-                        'rosa-suave': '#EDF7FD',
-                        texto: '#1B3547',
-                        'texto-suave': '#4E6E85'
+                        hueso: '#240B12',
+                        champagne: '#5C2232',
+                        dorado: '#E5C17A',
+                        'dorado-oscuro': '#B88B3D',
+                        rosa: '#F3DCAA',
+                        'rosa-suave': '#3A131E',
+                        texto: '#F9EFE6',
+                        'texto-suave': '#E3C9B4'
                     },
                     fontFamily: {
                         serif: ['"Cormorant Garamond"', 'serif'],
@@ -42,8 +42,8 @@
 
     <style>
         body {
-            background-color: #DCECF7;
-            color: #1B3547;
+            background-color: #18060B;
+            color: #F9EFE6;
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
         }
@@ -51,47 +51,74 @@
         .mobile-wrapper {
             max-width: 480px;
             margin: 0 auto;
-            background-color: #F7FBFF;
+            background-color: #240B12;
             min-height: 100vh;
-            box-shadow: 0 20px 50px rgba(27, 53, 71, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
             position: relative;
         }
 
-        /* 1. Fondo Portada (Cortinas y flores celestes) - más visible */
-        .bg-fondo-portada {
+        /* 1. Fondo Portada (EXCLUSIVO, corona arriba sin tapar) */
+        .bg-fondo-1 {
             background-image:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(237, 247, 253, 0.22) 60%, rgba(247, 251, 255, 0.34) 100%),
-                url('fondo-portada.jpg');
+                linear-gradient(180deg, rgba(24, 6, 11, 0.10) 0%, rgba(24, 6, 11, 0.06) 45%, rgba(24, 6, 11, 0.25) 80%, rgba(24, 6, 11, 0.62) 100%),
+                url('fondo-1.jpg');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
+        /* 2. Fondo 2 */
+        .bg-fondo-2 {
+            background-image:
+                linear-gradient(180deg, rgba(24, 6, 11, 0.28) 0%, rgba(36, 9, 17, 0.36) 100%),
+                url('fondo-2.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
         }
 
-        /* 2. Fondo Brillos / Destellos - más visible */
-        .bg-fondo-brillos {
+        /* 3. Fondo 3 */
+        .bg-fondo-3 {
             background-image:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(237, 247, 253, 0.30) 100%),
-                url('fondo-brillos.jpg');
+                linear-gradient(180deg, rgba(24, 6, 11, 0.30) 0%, rgba(36, 9, 17, 0.38) 100%),
+                url('fondo-3.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
         }
 
-        /* 3. Fondo Mármol + Tiara - más visible */
-        .bg-fondo-marmol {
+        /* 4. Fondo 4 */
+        .bg-fondo-4 {
             background-image:
-                linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(247, 251, 255, 0.34) 100%),
-                url('fondo-marmol.jpg');
+                linear-gradient(180deg, rgba(24, 6, 11, 0.30) 0%, rgba(36, 9, 17, 0.38) 100%),
+                url('fondo-4.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
         }
 
-        /* Tarjetas semitransparentes para que se vea más el fondo */
+        /* 5. Fondo 5 */
+        .bg-fondo-5 {
+            background-image:
+                linear-gradient(180deg, rgba(24, 6, 11, 0.28) 0%, rgba(36, 9, 17, 0.36) 100%),
+                url('fondo-5.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
         .glass-card {
-            background: rgba(255, 255, 255, 0.62);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            background: rgba(24, 6, 11, 0.24);
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
+        }
+
+        .hero-open-text {
+            text-shadow: 0 2px 14px rgba(14, 3, 7, 0.95), 0 0 26px rgba(14, 3, 7, 0.78);
+        }
+
+        #polaroidCarousel::-webkit-scrollbar {
+            display: none;
         }
 
         .reveal {
@@ -105,27 +132,27 @@
         }
 
         @keyframes pulse-ring {
-            0% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.15); opacity: 0.2; }
-            100% { transform: scale(0.95); opacity: 0.7; }
+            0% { transform: scale(0.95); opacity: 0.75; }
+            50% { transform: scale(1.16); opacity: 0.2; }
+            100% { transform: scale(0.95); opacity: 0.75; }
         }
         .music-playing::before {
             content: '';
             position: absolute;
             inset: -4px;
             border-radius: 9999px;
-            border: 2px solid #2B82B5;
+            border: 2px solid #E5C17A;
             animation: pulse-ring 2s infinite;
         }
 
         .btn-gold {
-            background: linear-gradient(135deg, #2B82B5 0%, #5AB2E0 55%, #1D608A 100%);
-            box-shadow: 0 8px 20px rgba(43, 130, 181, 0.28);
+            background: linear-gradient(135deg, #B88B3D 0%, #E5C17A 52%, #9A6F28 100%);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
             transition: all 0.3s ease;
         }
         .btn-gold:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(43, 130, 181, 0.38);
+            box-shadow: 0 12px 26px rgba(229, 193, 122, 0.3);
         }
 
         .accordion-content {
@@ -145,13 +172,13 @@
     <!-- ======================================================= -->
     <!-- PANTALLA INICIAL VERTICAL (FORMATO CELULAR)             -->
     <!-- ======================================================= -->
-    <div id="envelope-splash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0F2331] overflow-hidden transition-opacity duration-700">
+    <div id="envelope-splash" class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#18060B] overflow-hidden transition-opacity duration-700">
         <video class="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl opacity-45 pointer-events-none"
                playsinline webkit-playsinline preload="metadata" muted aria-hidden="true">
             <source src="videode15.mp4" type="video/mp4">
         </video>
 
-        <div class="relative w-full h-full sm:w-[min(480px,100vw)] sm:h-[min(100vh,860px)] sm:rounded-[32px] sm:shadow-2xl overflow-hidden bg-[#0A1822] flex flex-col items-center justify-center border border-white/25">
+        <div class="relative w-full h-full sm:w-[min(480px,100vw)] sm:h-[min(100vh,860px)] sm:rounded-[32px] sm:shadow-2xl overflow-hidden bg-[#18060B] flex flex-col items-center justify-center border border-dorado/40">
             <video id="introVideo"
                    class="w-full h-full object-cover"
                    playsinline
@@ -161,20 +188,20 @@
                 <source src="videode15.mp4" type="video/mp4">
             </video>
 
-            <div id="videoOverlay" class="absolute inset-0 bg-[#0D2536]/35 transition-opacity duration-500"></div>
+            <div id="videoOverlay" class="absolute inset-0 bg-[#18060B]/45 transition-opacity duration-500"></div>
 
             <div id="videoControls" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center transition-opacity duration-500">
-                <p class="text-[11px] uppercase tracking-[0.35em] text-[#E6F5FD]">
+                <p class="text-[11px] uppercase tracking-[0.35em] text-rosa">
                     Una invitación muy especial
                 </p>
                 <button id="playIntroBtn" type="button"
-                    class="px-8 py-3.5 rounded-full bg-white text-[#1B3547] text-xs uppercase tracking-[0.25em] font-semibold shadow-2xl active:scale-95 transition-transform cursor-pointer">
+                    class="btn-gold px-8 py-3.5 rounded-full text-[#1D090F] text-xs uppercase tracking-[0.25em] font-semibold shadow-2xl active:scale-95 transition-transform cursor-pointer">
                     Abrir sobre
                 </button>
             </div>
 
             <button id="skipIntroBtn" type="button"
-                class="hidden absolute top-5 right-5 z-20 px-4 py-2 rounded-full bg-[#1B3547]/75 text-white text-[11px] uppercase tracking-widest backdrop-blur-sm cursor-pointer">
+                class="hidden absolute top-5 right-5 z-20 px-4 py-2 rounded-full bg-[#240B12]/85 border border-dorado/50 text-dorado text-[11px] uppercase tracking-widest backdrop-blur-sm cursor-pointer">
                 Entrar →
             </button>
         </div>
@@ -185,7 +212,7 @@
 
         <!-- Botón flotante de música -->
         <button id="musicBtn" aria-label="Reproducir o pausar música"
-            class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-white/95 backdrop-blur-sm border border-dorado/40 shadow-lg flex items-center justify-center text-dorado transition-transform active:scale-95"
+            class="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-[#240B12]/90 backdrop-blur-sm border border-dorado/65 shadow-lg flex items-center justify-center text-dorado transition-transform active:scale-95"
             style="right: max(1.25rem, calc(50% - 240px + 1.25rem));">
             <svg id="musicIconOff" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
@@ -196,48 +223,47 @@
         </button>
 
         <!-- Toast -->
-        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-texto text-white px-5 py-2.5 rounded-full text-xs tracking-wider shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rosa" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-[#240B12] border border-dorado/60 text-texto px-5 py-2.5 rounded-full text-xs tracking-wider shadow-xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-dorado" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
             <span id="toastText">¡Alias copiado!</span>
         </div>
 
-        <!-- 1. PORTADA -> fondo-portada -->
-        <section class="bg-fondo-portada min-h-screen flex flex-col items-center justify-between px-6 py-12 text-center relative overflow-hidden">
-            <div class="absolute inset-4 border border-dorado/30 rounded-3xl pointer-events-none"></div>
-            <div class="absolute inset-6 border border-white/60 rounded-2xl pointer-events-none"></div>
+        <!-- 1. PORTADA -> fondo-1 (compacta bajo la corona, sin recortes abajo) -->
+        <section class="bg-fondo-1 min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16 text-center relative overflow-hidden">
+            <div class="z-10 w-full px-2 flex flex-col items-center gap-2 hero-open-text">
+                <span class="text-[11px] uppercase tracking-[0.34em] text-rosa font-semibold mb-1">
+                    Estás invitado a
+                </span>
 
-            <div class="mt-6 z-10 glass-card px-5 py-2 rounded-full border border-dorado/20">
-                <span class="text-xs uppercase tracking-[0.35em] text-dorado font-semibold">Estás invitado a</span>
-            </div>
-
-            <div class="z-10 my-auto py-8 px-6 rounded-3xl glass-card border border-white/70 shadow-sm">
-                <p class="font-serif italic text-xl text-texto-suave mb-1">Mis 15 Años</p>
-                <h1 class="font-script text-7xl sm:text-8xl text-dorado drop-shadow-sm leading-tight mb-3">
+                <p class="font-serif italic text-2xl text-rosa leading-none">Mis 15 Años</p>
+                <h1 class="font-script text-7xl sm:text-8xl text-dorado leading-[0.95] my-0.5">
                     Sofía
                 </h1>
 
-                <div class="flex items-center justify-center gap-3 my-3">
-                    <div class="w-10 h-[1px] bg-dorado/50"></div>
-                    <svg class="w-5 h-5 text-dorado" viewBox="0 0 24 24" fill="currentColor">
+                <div class="flex items-center justify-center gap-3 my-1.5">
+                    <div class="w-12 h-[1px] bg-dorado/75"></div>
+                    <svg class="w-4 h-4 text-dorado" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
                     </svg>
-                    <div class="w-10 h-[1px] bg-dorado/50"></div>
+                    <div class="w-12 h-[1px] bg-dorado/75"></div>
                 </div>
 
-                <p class="font-serif text-2xl tracking-[0.15em] text-texto font-semibold uppercase">
+                <p class="font-serif text-2xl tracking-[0.16em] text-texto font-semibold uppercase leading-tight">
                     15 de Marzo, 2027
                 </p>
-                <p class="text-xs text-texto-suave mt-2 tracking-widest uppercase">
+                <p class="text-[11px] text-texto-suave tracking-[0.22em] uppercase">
                     Una noche mágica para recordar
                 </p>
             </div>
 
-            <div class="mb-4 z-10">
-                <a href="#countdown" class="inline-flex flex-col items-center gap-2 text-dorado hover:text-dorado-oscuro transition-colors">
-                    <span class="text-[11px] uppercase tracking-[0.25em] font-semibold bg-white/85 px-3 py-1 rounded-full">Desliza para abrir</span>
-                    <div class="w-9 h-9 rounded-full border border-dorado/50 flex items-center justify-center animate-bounce bg-white/90">
+            <div class="mt-10 z-10">
+                <a href="#galeria" class="inline-flex flex-col items-center gap-2 text-dorado hover:text-rosa transition-colors">
+                    <span class="hero-open-text text-[11px] uppercase tracking-[0.26em] font-semibold">
+                        Desliza para abrir
+                    </span>
+                    <div class="w-9 h-9 rounded-full border border-dorado/75 flex items-center justify-center animate-bounce bg-[#240B12]/65">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
@@ -246,36 +272,57 @@
             </div>
         </section>
 
-        <!-- Frase emotiva -> fondo-brillos -->
-        <section class="bg-fondo-brillos px-8 py-14 text-center reveal">
-            <div class="glass-card rounded-3xl p-6 border border-white/70">
+        <!-- 2. FRASE + GALERÍA POLAROID (3 FOTOS) -> fondo-2 -->
+        <section id="galeria" class="bg-fondo-2 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-6 border border-dorado/30 mb-8 hero-open-text">
                 <p class="font-serif italic text-xl leading-relaxed text-texto">
-                    "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que más quiero los hace inolvidables."
+                    "Hay días que se vuelven inolvidables, momentos que queremos guardar para siempre y personas que hacen nuestra vida más especial."
                 </p>
-                <div class="w-8 h-[1px] bg-dorado mx-auto mt-5"></div>
+                <p class="font-serif italic text-lg leading-relaxed text-texto-suave mt-3">
+                    Por eso quiero que estén conmigo en esta noche tan importante y compartan la alegría de celebrar...
+                </p>
+                <p class="font-script text-4xl text-dorado mt-3">¡Mis Quince Años!</p>
+            </div>
+
+            <div id="polaroidCarousel" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 px-2" style="scrollbar-width: none;">
+                <div class="polaroid-card snap-center shrink-0 w-[250px] bg-[#FAF3E8] p-3 pb-7 rounded-sm shadow-xl border border-dorado/50 -rotate-1">
+                    <img src="foto1.jpg" alt="Recuerdo 1 de Sofía" class="w-full h-64 object-cover rounded-[2px]">
+                </div>
+                <div class="polaroid-card snap-center shrink-0 w-[250px] bg-[#FAF3E8] p-3 pb-7 rounded-sm shadow-xl border border-dorado/50 rotate-1">
+                    <img src="foto2.jpg" alt="Recuerdo 2 de Sofía" class="w-full h-64 object-cover rounded-[2px]">
+                </div>
+                <div class="polaroid-card snap-center shrink-0 w-[250px] bg-[#FAF3E8] p-3 pb-7 rounded-sm shadow-xl border border-dorado/50 -rotate-1">
+                    <img src="foto3.jpg" alt="Recuerdo 3 de Sofía" class="w-full h-64 object-cover rounded-[2px]">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 mt-2" aria-label="Indicador de fotos">
+                <button type="button" class="dot w-3 h-3 rounded-full bg-dorado transition-all" data-index="0" aria-label="Foto 1"></button>
+                <button type="button" class="dot w-2 h-2 rounded-full bg-dorado/40 transition-all" data-index="1" aria-label="Foto 2"></button>
+                <button type="button" class="dot w-2 h-2 rounded-full bg-dorado/40 transition-all" data-index="2" aria-label="Foto 3"></button>
             </div>
         </section>
 
-        <!-- 2. CUENTA REGRESIVA -> fondo-marmol -->
-        <section id="countdown" class="bg-fondo-marmol px-6 py-14 text-center reveal">
-            <div class="glass-card rounded-3xl p-6 border border-white/70">
+        <!-- 3. CUENTA REGRESIVA -> fondo-3 -->
+        <section id="countdown" class="bg-fondo-3 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-6 border border-dorado/30 hero-open-text">
                 <span class="text-xs uppercase tracking-[0.3em] text-dorado font-semibold">Faltan</span>
                 <h2 class="font-serif text-3xl text-texto mt-1 mb-7 font-semibold">Para el gran día</h2>
 
                 <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
-                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                    <div class="bg-[#1C070D]/55 rounded-2xl py-4 px-2 shadow-sm border border-dorado/45">
                         <span id="days" class="block font-serif text-3xl font-bold text-dorado">00</span>
                         <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Días</span>
                     </div>
-                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                    <div class="bg-[#1C070D]/55 rounded-2xl py-4 px-2 shadow-sm border border-dorado/45">
                         <span id="hours" class="block font-serif text-3xl font-bold text-dorado">00</span>
                         <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Hs</span>
                     </div>
-                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                    <div class="bg-[#1C070D]/55 rounded-2xl py-4 px-2 shadow-sm border border-dorado/45">
                         <span id="minutes" class="block font-serif text-3xl font-bold text-dorado">00</span>
                         <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Min</span>
                     </div>
-                    <div class="bg-white/85 rounded-2xl py-4 px-2 shadow-sm border border-dorado/20">
+                    <div class="bg-[#1C070D]/55 rounded-2xl py-4 px-2 shadow-sm border border-dorado/45">
                         <span id="seconds" class="block font-serif text-3xl font-bold text-dorado">00</span>
                         <span class="text-[10px] uppercase tracking-widest text-texto-suave mt-1 block">Seg</span>
                     </div>
@@ -283,10 +330,10 @@
             </div>
         </section>
 
-        <!-- 3. CUÁNDO Y DÓNDE -> fondo-portada -->
-        <section id="ubicacion" class="bg-fondo-portada px-6 py-16 text-center reveal">
-            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/20 relative overflow-hidden">
-                <div class="w-14 h-14 mx-auto rounded-full bg-rosa-suave flex items-center justify-center text-dorado mb-5">
+        <!-- 4. CUÁNDO Y DÓNDE -> fondo-4 -->
+        <section id="ubicacion" class="bg-fondo-4 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/35 relative overflow-hidden hero-open-text">
+                <div class="w-14 h-14 mx-auto rounded-full bg-rosa-suave/70 border border-dorado/50 flex items-center justify-center text-dorado mb-5">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -294,7 +341,7 @@
                 </div>
 
                 <h2 class="font-serif text-3xl text-texto font-semibold mb-2">¿Cuándo y dónde?</h2>
-                <div class="w-10 h-[1px] bg-dorado/50 mx-auto mb-6"></div>
+                <div class="w-10 h-[1px] bg-dorado/65 mx-auto mb-6"></div>
 
                 <div class="space-y-4 mb-8">
                     <div>
@@ -302,7 +349,7 @@
                         <p class="font-serif text-xl text-texto font-semibold">Sábado 15 de Marzo de 2027</p>
                         <p class="text-sm text-texto-suave">21:30 hs (Recepción)</p>
                     </div>
-                    <div class="w-full h-[1px] bg-champagne"></div>
+                    <div class="w-full h-[1px] bg-dorado/30"></div>
                     <div>
                         <p class="text-[11px] uppercase tracking-[0.25em] text-dorado font-semibold mb-1">Salón</p>
                         <p class="font-serif text-xl text-texto font-semibold">Salón Dorado Eventos</p>
@@ -311,87 +358,110 @@
                 </div>
 
                 <a href="https://maps.google.com/?q=Salta,Argentina" target="_blank" rel="noopener noreferrer"
-                   class="btn-gold inline-flex items-center justify-center gap-2 text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 rounded-full w-full">
+                   class="btn-gold inline-flex items-center justify-center gap-2 text-[#1D090F] text-xs uppercase tracking-[0.2em] font-semibold px-8 py-4 rounded-full w-full">
                     Cómo llegar
                 </a>
             </div>
         </section>
 
-        <!-- 4. DRESS CODE -> fondo-brillos -->
-        <section class="bg-fondo-brillos px-6 py-14 text-center reveal">
-            <div class="glass-card rounded-3xl p-7 border border-white/70">
+        <!-- 5. DRESS CODE -> fondo-5 -->
+        <section class="bg-fondo-5 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-7 border border-dorado/30 hero-open-text">
                 <h2 class="font-serif text-3xl text-texto font-semibold mb-2">Dress Code</h2>
                 <p class="font-serif italic text-2xl text-dorado mb-3">Elegante Sport</p>
                 <p class="text-sm text-texto-suave max-w-xs mx-auto leading-relaxed">
-                    ¡Venite cómodo/a y con ganas de brillar! Te pedimos por favor evitar el color blanco/celeste claro.
+                    ¡Venite cómodo/a y con ganas de brillar! Te pedimos por favor evitar el color bordó.
                 </p>
             </div>
         </section>
 
-        <!-- 5. REGALOS -> fondo-marmol -->
-        <section class="bg-fondo-marmol px-6 py-16 text-center reveal">
-            <div class="glass-card rounded-3xl p-7 border border-white/70">
+        <!-- 6. REGALOS -> fondo-2 -->
+        <section class="bg-fondo-2 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-7 border border-dorado/30 hero-open-text">
                 <h2 class="font-serif text-3xl text-texto font-semibold mb-3">Regalos</h2>
                 <p class="text-sm text-texto-suave max-w-xs mx-auto leading-relaxed mb-6">
                     Tu presencia es mi mejor regalo, pero si deseás hacerme un presente podés ayudarme con mi viaje de 15.
                 </p>
 
                 <button id="toggleGiftBtn"
-                    class="inline-flex items-center gap-2 border border-dorado text-dorado bg-white/90 hover:bg-champagne/60 transition-colors text-xs uppercase tracking-[0.2em] font-medium px-7 py-3.5 rounded-full shadow-sm">
+                    class="inline-flex items-center gap-2 border border-dorado text-dorado bg-[#240B12]/60 hover:bg-champagne/40 transition-colors text-xs uppercase tracking-[0.2em] font-medium px-7 py-3.5 rounded-full shadow-sm">
                     Ver datos bancarios
                 </button>
 
                 <div id="giftDetails" class="accordion-content mt-5">
-                    <div class="bg-white/90 rounded-2xl p-6 border border-dorado/20 shadow-sm text-center space-y-3">
+                    <div class="bg-[#1C070D]/75 rounded-2xl p-6 border border-dorado/45 shadow-sm text-center space-y-3">
                         <p class="text-xs uppercase tracking-widest text-texto-suave">Mercado Pago / Banco</p>
-                        <p class="text-sm text-texto font-medium">Titular: <span class="font-semibold">Sofía López</span></p>
-                        <div class="bg-hueso rounded-xl py-3 px-4 border border-champagne flex items-center justify-between gap-2">
+                        <p class="text-sm text-texto font-medium">Titular: <span class="font-semibold text-dorado">Sofía López</span></p>
+                        <div class="bg-[#2B0D16]/85 rounded-xl py-3 px-4 border border-dorado/35 flex items-center justify-between gap-2">
                             <span id="aliasValue" class="font-mono text-sm font-semibold text-texto tracking-wide truncate">sofia.15.fiesta</span>
                             <button id="copyAliasBtn" type="button"
-                                class="shrink-0 bg-dorado text-white text-[11px] uppercase tracking-wider font-medium px-3.5 py-2 rounded-lg active:scale-95 transition-transform">
+                                class="btn-gold shrink-0 text-[#1D090F] text-[11px] uppercase tracking-wider font-semibold px-3.5 py-2 rounded-lg active:scale-95 transition-transform">
                                 Copiar
                             </button>
                         </div>
-                        <p class="text-xs text-texto-suave pt-1">CVU: <span class="font-mono">0000003100012345678901</span></p>
+                        <p class="text-xs text-texto-suave pt-1">CVU: <span class="font-mono text-rosa">0000003100012345678901</span></p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. RSVP -> fondo-portada -->
-        <section id="rsvp" class="bg-fondo-portada px-6 py-16 text-center reveal">
-            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/20">
+        <!-- 7. RSVP + PASE DINÁMICO -> fondo-3 -->
+        <section id="rsvp" class="bg-fondo-3 px-6 py-16 text-center reveal">
+            <div class="glass-card rounded-3xl p-8 shadow-sm border border-dorado/35 hero-open-text">
                 <span class="text-xs uppercase tracking-[0.3em] text-dorado font-medium">RSVP</span>
                 <h2 class="font-serif text-3xl text-texto font-semibold mt-1 mb-3">Confirmar Asistencia</h2>
-                <p class="text-sm text-texto-suave mb-7 leading-relaxed">
-                    Por favor confirmá tu presencia antes del <strong>1 de Marzo</strong>.
+                <p class="text-sm text-texto-suave mb-4 leading-relaxed">
+                    Por favor confirmá tu presencia antes del <strong class="text-dorado">1 de Marzo</strong>.
                 </p>
+
+                <div class="my-5 py-4 px-5 rounded-2xl bg-[#1C070D]/60 border border-dorado/50 inline-flex items-center justify-center gap-3 shadow-sm">
+                    <span class="font-serif text-xl text-texto font-semibold">Pase para</span>
+                    <span id="guestCount" class="w-12 h-12 rounded-full bg-dorado text-[#1D090F] font-script text-3xl flex items-center justify-center border-2 border-rosa shadow-md">
+                        1
+                    </span>
+                    <span id="guestLabel" class="font-serif text-xl text-texto font-semibold">persona</span>
+                </div>
+
                 <a id="whatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
-                   class="btn-gold inline-flex items-center justify-center gap-2.5 text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 rounded-full w-full">
+                   class="btn-gold inline-flex items-center justify-center gap-2.5 text-[#1D090F] text-xs uppercase tracking-[0.2em] font-semibold px-8 py-4 rounded-full w-full">
                     Confirmar por WhatsApp
                 </a>
             </div>
         </section>
 
-        <!-- Footer -> fondo-brillos -->
-        <footer class="bg-fondo-brillos py-10 px-6 text-center">
-            <div class="glass-card inline-block px-8 py-5 rounded-3xl border border-white/70">
+        <!-- Footer -> fondo-4 -->
+        <footer class="bg-fondo-4 py-12 px-6 text-center">
+            <div class="glass-card inline-block px-8 py-5 rounded-3xl border border-dorado/35 hero-open-text">
                 <p class="font-script text-4xl text-dorado mb-1">¡Te espero!</p>
                 <p class="text-[11px] uppercase tracking-[0.25em] text-texto-suave">Sofía · Mis 15 Años</p>
             </div>
         </footer>
     </main>
 
+    <!-- Audio principal MP3 -->
+    <audio id="bgMusic" src="musica.mp3" loop preload="metadata"></audio>
+
     <script>
         const CONFIG = {
             fechaFiesta: '2027-03-15T21:30:00',
-            numeroWhatsApp: '5493876380929',
+            numeroWhatsApp: '5493870000000',
             mensajeWhatsApp: '¡Hola! Quiero confirmar mi asistencia a los 15 años de Sofía.'
         };
 
-        document.getElementById('whatsappBtn').href =
-            `https://wa.me/${CONFIG.numeroWhatsApp}?text=${encodeURIComponent(CONFIG.mensajeWhatsApp)}`;
+        // Pase dinámico (?p=1 a ?p=5)
+        const params = new URLSearchParams(window.location.search);
+        const rawP = parseInt(params.get('p'), 10);
+        const cantidad = Number.isFinite(rawP) ? Math.min(5, Math.max(1, rawP)) : 1;
+        const textoPersona = cantidad === 1 ? 'persona' : 'personas';
 
+        document.getElementById('guestCount').textContent = cantidad;
+        document.getElementById('guestLabel').textContent = textoPersona;
+
+        const mensajeConPase = `${CONFIG.mensajeWhatsApp} (Pase para ${cantidad} ${textoPersona})`;
+        document.getElementById('whatsappBtn').href =
+            `https://wa.me/${CONFIG.numeroWhatsApp}?text=${encodeURIComponent(mensajeConPase)}`;
+
+        // Cuenta regresiva
         function actualizarCuentaRegresiva() {
             const diferencia = new Date(CONFIG.fechaFiesta).getTime() - Date.now();
             if (diferencia <= 0) return;
@@ -403,6 +473,7 @@
         actualizarCuentaRegresiva();
         setInterval(actualizarCuentaRegresiva, 1000);
 
+        // Regalos / Copiar alias
         const toggleGiftBtn = document.getElementById('toggleGiftBtn');
         const giftDetails = document.getElementById('giftDetails');
         toggleGiftBtn.addEventListener('click', () => giftDetails.classList.toggle('open'));
@@ -438,6 +509,44 @@
             setTimeout(() => { copyAliasBtn.textContent = 'Copiar'; }, 2000);
         });
 
+        // Carrusel Polaroid
+        const carousel = document.getElementById('polaroidCarousel');
+        const cards = carousel ? Array.from(carousel.querySelectorAll('.polaroid-card')) : [];
+        const dots = Array.from(document.querySelectorAll('.dot'));
+
+        function actualizarPuntitos(activeIndex) {
+            dots.forEach((dot, i) => {
+                dot.className = i === activeIndex
+                    ? 'dot w-3 h-3 rounded-full bg-dorado transition-all'
+                    : 'dot w-2 h-2 rounded-full bg-dorado/40 transition-all';
+            });
+        }
+
+        if (carousel && cards.length && dots.length) {
+            carousel.addEventListener('scroll', () => {
+                const center = carousel.scrollLeft + carousel.clientWidth / 2;
+                let closest = 0;
+                let minDist = Infinity;
+                cards.forEach((card, i) => {
+                    const cardCenter = card.offsetLeft + card.clientWidth / 2;
+                    const dist = Math.abs(center - cardCenter);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closest = i;
+                    }
+                });
+                actualizarPuntitos(closest);
+            }, { passive: true });
+
+            dots.forEach((dot) => {
+                dot.addEventListener('click', () => {
+                    const idx = Number(dot.dataset.index) || 0;
+                    cards[idx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                });
+            });
+        }
+
+        // Animación al hacer scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -445,14 +554,32 @@
         }, { threshold: 0.15 });
         document.querySelectorAll('.reveal').forEach(s => observer.observe(s));
 
-        // Música suave (Tone.js)
+        // Música con MP3 (con respaldo en Tone.js si falla el archivo)
+        const bgMusic = document.getElementById('bgMusic');
         const musicBtn = document.getElementById('musicBtn');
         const musicIconOff = document.getElementById('musicIconOff');
         const musicIconOn = document.getElementById('musicIconOn');
-        let isPlaying = false, loopEvent = null, synth = null;
 
-        async function iniciarMusica() {
-            if (isPlaying) return;
+        let isPlaying = false;
+        let usingFallbackSynth = false;
+        let loopEvent = null;
+        let synth = null;
+
+        function actualizarEstadoVisualMusica(playing) {
+            isPlaying = playing;
+            if (playing) {
+                musicBtn.classList.add('music-playing');
+                musicIconOff.classList.add('hidden');
+                musicIconOn.classList.remove('hidden');
+            } else {
+                musicBtn.classList.remove('music-playing');
+                musicIconOff.classList.remove('hidden');
+                musicIconOn.classList.add('hidden');
+            }
+        }
+
+        async function iniciarFallbackTone() {
+            if (typeof Tone === 'undefined') return;
             await Tone.start();
             if (!synth) {
                 synth = new Tone.PolySynth(Tone.Synth, {
@@ -470,22 +597,45 @@
                 }, '2n').start(0);
             }
             Tone.Transport.start();
-            isPlaying = true;
-            musicBtn.classList.add('music-playing');
-            musicIconOff.classList.add('hidden');
-            musicIconOn.classList.remove('hidden');
+            usingFallbackSynth = true;
+            actualizarEstadoVisualMusica(true);
+        }
+
+        async function iniciarMusica() {
+            if (isPlaying) return;
+            if (bgMusic) {
+                try {
+                    bgMusic.volume = 0.7;
+                    await bgMusic.play();
+                    usingFallbackSynth = false;
+                    actualizarEstadoVisualMusica(true);
+                    return;
+                } catch {}
+            }
+            await iniciarFallbackTone();
         }
 
         function pausarMusica() {
-            Tone.Transport.pause();
-            isPlaying = false;
-            musicBtn.classList.remove('music-playing');
-            musicIconOff.classList.remove('hidden');
-            musicIconOn.classList.add('hidden');
+            if (bgMusic && !usingFallbackSynth) {
+                bgMusic.pause();
+            }
+            if (typeof Tone !== 'undefined' && usingFallbackSynth) {
+                Tone.Transport.pause();
+            }
+            actualizarEstadoVisualMusica(false);
         }
 
+        bgMusic?.addEventListener('error', () => {
+            if (isPlaying && !usingFallbackSynth) {
+                iniciarFallbackTone().catch(() => {});
+            }
+        });
+
         musicBtn.addEventListener('click', async () => {
-            try { if (!isPlaying) await iniciarMusica(); else pausarMusica(); } catch {}
+            try {
+                if (!isPlaying) await iniciarMusica();
+                else pausarMusica();
+            } catch {}
         });
 
         // Intro con video vertical + música
